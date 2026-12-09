@@ -2,17 +2,22 @@ name: Build Pulse Duck VST3
 
 on:
   push:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
-build-windows:
+jobs:
+  build-windows:
     runs-on: windows-latest
     steps:
-      -- name: Configure CMake
+      - uses: actions/checkout@v4
+      - name: Configure CMake
         run: cmake -B build -G "Visual Studio 17 2022" -A x64
       - name: Build VST3
         run: cmake --build build --config Release --target PulseDuck_VST3
       - name: Upload VST3
-with:
+        uses: actions/upload-artifact@v4
+        with:
           name: PulseDuck-Windows-VST3
-          path: build/PulseDuck_artefacts/Release/VST3/Pulse Duck.vst3
+          path: "build/PulseDuck_artefacts/Release/VST3/Pulse Duck.vst3"
