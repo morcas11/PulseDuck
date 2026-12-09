@@ -1,7 +1,8 @@
 name: Build Pulse Duck VST3
 
 on:
-  branches:
+  push:
+    branches:
       - main
       - master
   workflow_dispatch:
@@ -14,7 +15,8 @@ jobs:
       - name: Configure CMake
         run: cmake -B build
       - name: Build VST3
-        --build build --config Release --target PulseDuck_VST3
+        run: cmake --build build --config Release --target PulseDuck_VST3
+      - name: Upload VST3
         uses: actions/upload-artifact@v4
         with:
           name: PulseDuck-Windows-VST3
